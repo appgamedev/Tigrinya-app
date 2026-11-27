@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en"><head data-k>
+<meta charset="utf-8" data-k><meta name="viewport" content="width=device-width,initial-scale=1" data-k>
+<title data-k>Tigrinya with Tsehay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" data-k>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600;800&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet" data-k>
+<style data-k>
+/* VOICE  warm, encouraging tutor that is honest about mistakes
+   IDEA   a school exercise booklet with a bird coach perched on the margin
+   PICTURE Tsehay the sunbird with her speech bubble, always in view
+   COLOUR sand ground, indigo ink, sunbird orange, highland blue
+   TYPE   Outfit for the interface, Noto Sans Ethiopic for Fidel
+   LAYOUT tabs, coach, level chips, lesson cards, lesson steps */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf5ea,#14172a);--card:light-dark(#fff,#1f2339);--ink:light-dark(#1d2340,#f3eee4);
+--mute:light-dark(#5d6280,#a9adc4);--line:light-dark(#e7dcc8,#30354f);--or:light-dark(#d9530a,#ff7d38);
+--orbg:light-dark(#fde6d6,#3a2418);--bl:light-dark(#2449b8,#86a6ff);--blbg:light-dark(#e3e9fb,#222c52);
+--ok:light-dark(#1d7a4b,#62d59c);--okbg:light-dark(#dcf3e6,#173a2a);--bad:light-dark(#bf3518,#ff8b70);--badbg:light-dark(#fbe1da,#41201a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+.f{font-family:"Noto Sans Ethiopic",Outfit,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);padding:8px 16px;font-weight:600}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--bl);outline-offset:2px}
+.pri{background:var(--or);border-color:var(--or);color:#fff}.pri:disabled{opacity:.5;cursor:default}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(4vw,16px);background:var(--ink);color:var(--bg);flex-wrap:wrap}
+.brand{font-weight:800;font-size:20px;display:flex;gap:10px;align-items:baseline}.brand .f{color:var(--or);font-size:22px}
+.tabs{display:flex;gap:6px}.tabs button{background:transparent;color:var(--bg);border-color:transparent}
+.tabs button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+main{max-width:980px;margin:0 auto;padding:20px max(4vw,16px) 60px}
+.coach{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center;margin-bottom:22px}
+.coach svg{width:120px;height:120px}.hop{animation:hop .5s ease}
+@keyframes hop{30%{transform:translateY(-10px) rotate(-4deg)}60%{transform:translateY(0)}80%{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.hop{animation:none}}
+.bubble{position:relative;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 18px;font-size:17px;min-height:64px}
+.bubble::before{content:"";position:absolute;left:-11px;top:26px;width:18px;height:18px;background:inherit;border-left:2px solid var(--line);border-bottom:2px solid var(--line);transform:rotate(45deg);border-color:inherit}
+.bubble.ok{background:var(--okbg);border-color:var(--ok)}.bubble.bad{background:var(--badbg);border-color:var(--bad)}.bubble.think{background:var(--blbg);border-color:var(--bl)}
+.vc{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.vc button{min-height:40px;padding:6px 14px;font-size:14px;border-radius:999px}
+.vc #voice[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#fff}.talk #bird{animation:bob .6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-3px)}}@media(prefers-reduced-motion:reduce){.talk #bird{animation:none}}
+.who{display:block;font-size:13px;font-weight:600;color:var(--mute)}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.05;margin:0 0 6px;text-wrap:balance}h2{font-size:22px;margin:0 0 10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+.chips button{border-radius:999px}.chips button[aria-pressed=true]{background:var(--bl);border-color:var(--bl);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px;text-align:left;display:flex;flex-direction:column;gap:6px;font-weight:400}
+.card:hover{border-color:var(--or)}.card b{font-size:19px}.small{font-size:14px;color:var(--mute)}
+.badge{align-self:flex-start;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--okbg);color:var(--ok)}
+.empty{padding:28px;border:2px dashed var(--line);border-radius:16px;color:var(--mute);text-align:center}
+.steps{display:flex;gap:6px;margin:14px 0;flex-wrap:wrap}.steps button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:4px 14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row .f{font-size:26px;font-weight:600;line-height:1.2}.row .tip{grid-column:1/-1;font-size:14px;color:var(--mute)}
+.flash{perspective:1000px;margin:10px auto;max-width:440px}
+.fc{position:relative;height:240px;transition:transform .45s;transform-style:preserve-3d;border:0;padding:0;width:100%;background:none}
+.fc.on{transform:rotateY(180deg)}
+.side{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;display:grid;place-content:center;text-align:center;padding:20px;border:2px solid var(--line);background:var(--card)}
+.side.back{transform:rotateY(180deg);background:var(--orbg);border-color:var(--or)}
+.side .f{font-size:48px;font-weight:800;line-height:1.15}.side .big{font-size:28px;font-weight:800}
+.ctl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.q{font-size:20px;margin:6px 0 12px}.q .f{font-size:34px;font-weight:700;display:block}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.opts button{text-align:left;font-weight:500;min-height:56px}.opts .f{font-size:22px}
+.opts .right{background:var(--okbg);border-color:var(--ok)}.opts .wrong{background:var(--badbg);border-color:var(--bad)}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 14px}.bar i{display:block;height:100%;background:var(--or)}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input,select,textarea{width:100%;font-size:16px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card)}
+textarea{min-height:170px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px}
+.panel{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px;margin-bottom:18px}
+.vrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.4fr) 44px;gap:6px;margin-bottom:6px;align-items:center}
+.vrow.chk input{border-color:var(--or);background:var(--orbg)}.vrow input{padding:8px}.vrow button{padding:0}
+.vhead{font-size:13px;font-weight:600;color:var(--mute)}
+.note{font-size:14px;color:var(--mute);margin:8px 0}.status{min-height:24px;font-weight:600;color:var(--bl)}
+.list li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.list{list-style:none;padding:0;margin:0}
+@media(max-width:600px){.coach{grid-template-columns:84px minmax(0,1fr)}.coach svg{width:84px;height:84px}.two{grid-template-columns:1fr}
+.vrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}.vrow .vt{grid-column:1/3}.vhead{display:none}.side .f{font-size:40px}}
+</style>
+</head><body>
+<script id="data" type="application/json" data-k>{"lessons":[
+{"id":"g1","title":"Greetings · ሰላምታ","level":"Beginner","summary":"Say hello, ask how someone is and say thank you.","vocab":[
+{"f":"ሰላም","l":"selam","e":"hello (literally “peace”)","tip":"Works any time of day."},
+{"f":"ከመይ ኣለኻ?","l":"kemey aleka?","e":"How are you? (to a man)","tip":"The ending ኻ (ka) is for a man."},
+{"f":"ከመይ ኣለኺ?","l":"kemey aleki?","e":"How are you? (to a woman)","tip":"The ending ኺ (ki) is for a woman."},
+{"f":"ደሓን እየ","l":"dehan eye","e":"I am fine","tip":"ደሓን means well or fine."},
+{"f":"የቐንየለይ","l":"yekenyeley","e":"thank you","tip":"Say it warmly — it is used a lot."},
+{"f":"እወ","l":"ewe","e":"yes","tip":""},
+{"f":"ኣይፋል","l":"ayfal","e":"no","tip":""}]},
+{"id":"n1","title":"Numbers 1–5","level":"Beginner","summary":"Count from one to five.","vocab":[
+{"f":"ሓደ","l":"hade","e":"one","tip":""},{"f":"ክልተ","l":"kilte","e":"two","tip":""},
+{"f":"ሰለስተ","l":"seleste","e":"three","tip":""},{"f":"ኣርባዕተ","l":"arba'te","e":"four","tip":""},
+{"f":"ሓሙሽተ","l":"hamushte","e":"five","tip":""}]},
+{"id":"f1","title":"My family · ስድራይ","level":"Intermediate","summary":"Talk about your family members using “my”.","vocab":[
+{"f":"ስድራ","l":"sidra","e":"family","tip":""},
+{"f":"ኣደይ","l":"adey","e":"my mother","tip":"The ending ይ (-ey) means “my”."},
+{"f":"ኣቦይ","l":"aboy","e":"my father","tip":"ኣቦ + ይ = my father."},
+{"f":"ሓወይ","l":"hawey","e":"my brother","tip":""},
+{"f":"ሓፍተይ","l":"haftey","e":"my sister","tip":""}]}
+]}</script>
+
+<header class="top" data-k>
+  <div class="brand">Tsehay <span class="f">ትግርኛ</span></div>
+  <nav class="tabs"><button id="tLearn" aria-pressed="true">Learn</button><button id="tTeach" aria-pressed="false">Teacher</button></nav>
+</header>
+
+<main data-k>
+  <div class="coach">
+    <svg id="bird" viewBox="0 0 120 120" role="img" aria-label="Tsehay the sunbird">
+      <defs><linearGradient id="hd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a6cf0"/><stop offset="1" stop-color="#1c2f8f"/></linearGradient>
+      <linearGradient id="bd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a3d"/><stop offset="1" stop-color="#d9480f"/></linearGradient></defs>
+      <rect x="18" y="98" width="88" height="7" rx="3.5" fill="#8a5a33"/>
+      <path d="M38 80 L8 100 L14 84 L4 82 Z" fill="#1c2f8f"/>
+      <g stroke="#5b3a1f" stroke-width="3" stroke-linecap="round"><path d="M56 92v8M68 92v8"/></g>
+      <ellipse cx="62" cy="72" rx="30" ry="23" fill="url(#bd)"/>
+      <ellipse cx="68" cy="80" rx="18" ry="12" fill="#ffc94a"/>
+      <path d="M40 66 Q58 56 72 70 Q58 84 40 78 Z" fill="#c43c0b"/>
+      <circle cx="82" cy="46" r="18" fill="url(#hd)"/>
+      <path d="M98 46 Q112 50 117 66" fill="none" stroke="#1d2340" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="87" cy="42" r="5.5" fill="#fff"/><circle cx="88.5" cy="42" r="3" fill="#111"/>
+      <path d="M74 36 Q80 31 87 33" fill="none" stroke="#9fc0ff" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <div class="bubble" id="bubble"><span class="who">Tsehay says</span><span id="say" aria-live="polite"></span>
+      <span class="vc" id="vc" hidden><button id="voice" aria-pressed="false">Turn on Tsehay's voice</button><button id="replay" hidden>Hear again</button></span></div>
+  </div>
+
+  <section id="learn">
+    <div id="home">
+      <h1>Learn Tigrinya</h1>
+      <div class="small">Pick your level, then open a lesson.</div>
+      <div class="chips" id="levels"></div>
+      <div class="grid" id="lessons"></div>
+      <p class="note">These are sample lessons. Have a native speaker check them before real use.</p>
+    </div>
+    <div id="lesson" hidden>
+      <button id="back">← All lessons</button>
+      <h1 id="lTitle" class="f" style="margin-top:14px"></h1>
+      <div class="small" id="lSum"></div>
+      <div class="steps" id="steps"><button data-s="words">1 · Words</button><button data-s="cards">2 · Flashcards</button><button data-s="quiz">3 · Quiz</button></div>
+      <div id="stage"></div>
+    </div>
+  </section>
+
+  <section id="teach" hidden>
+    <h1>Add a lesson</h1>
+    <p class="small">Paste your lesson. The AI drafts the vocabulary. You check it, then publish it to students at that level. In the real app, only you would see this tab.</p>
+    <div class="panel">
+      <div class="two"><div><label for="tTitle">Lesson title</label><input id="tTitle" placeholder="At the market · ዕዳጋ"></div>
+      <div><label for="tLevel">Level</label><select id="tLevel"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div></div>
+      <label for="tText">Lesson text</label>
+      <textarea id="tText" class="f" placeholder="Paste your lesson here: words, phrases, example sentences, notes…"></textarea>
+      <div class="ctl" style="justify-content:flex-start"><button class="pri" id="gen">Draft with AI</button><button id="blank">Start blank</button></div>
+      <div class="status" id="tStatus"></div>
+    </div>
+    <div class="panel" id="draft" hidden>
+      <h2>Check the draft</h2>
+      <p class="note">Highlighted rows are the AI's guesses. Fix anything that's wrong.</p>
+      <label for="dSum">One-line summary</label><input id="dSum">
+      <label>Vocabulary</label>
+      <div class="vrow vhead"><span>Fidel</span><span>Transliteration</span><span>English</span><span>Tip</span><span></span></div>
+      <div id="vrows"></div>
+      <div class="ctl" style="justify-content:flex-start"><button id="addRow">+ Add word</button><button class="pri" id="pub">Publish to students</button><button id="discard">Discard</button></div>
+      <div class="status" id="pStatus"></div>
+    </div>
+    <div class="panel"><h2>Published lessons</h2><ul class="list" id="pubList"></ul></div>
+  </section>
+</main>
+
+<script data-k>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const HEAD=[...document.head.children].filter(e=>e.hasAttribute('data-k')).map(e=>e.outerHTML).join('\n');
+const BODY=[...document.body.children].filter(e=>e.hasAttribute('data-k')&&e.id!=='data').map(e=>e.outerHTML).join('\n');
+let data;try{data=JSON.parse($('#data').textContent)}catch(e){data={lessons:[]}}
+const LEVELS=['Beginner','Intermediate','Advanced'];
+let level='Beginner',cur=null,step='words',ci=0,quiz=null,draft=null,sample=null,art=null,armed=null;
+let prog={};try{prog=JSON.parse(localStorage.getItem('tg-prog')||'{}')}catch(e){}
+const saveProg=()=>{try{localStorage.setItem('tg-prog',JSON.stringify(prog))}catch(e){}};
+
+let tts=null,voiceOn=false,lastSpoken='';try{voiceOn=localStorage.getItem('tg-voice')==='1'}catch(e){}
+const synth=('speechSynthesis' in window)?window.speechSynthesis:null;
+const ETH=/[ሀ-᎟ⶀ-⷟꬀-꬯]+/g;
+const toSpeech=t=>t.replace(ETH,'').replace(/\(\s*/g,'').replace(/\s*\)/g,'').replace(/\s+([,.!?”])/g,'$1').replace(/“\s+/g,'“').replace(/^[\s,.!?=—-]+/,'').replace(/\s{2,}/g,' ').trim();
+const talking=on=>document.querySelector('.coach').classList.toggle('talk',on);
+function stopVoice(){try{tts&&tts.stop()}catch(e){}try{synth&&synth.cancel()}catch(e){}talking(false)}
+async function speak(t){if(!voiceOn||!t)return;
+  if(tts){try{talking(true);await tts.speak(t,{voice:'airy',rate:1.05,language:'en'})}catch(e){if(e&&e.code==='not_granted'){tts=null;speak(t);return}}talking(false);return}
+  if(synth){try{synth.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=1.05;u.pitch=1.35;
+    u.onstart=()=>talking(true);u.onend=u.onerror=()=>talking(false);synth.speak(u)}catch(e){}}}
+function voiceUI(){$('#vc').hidden=!(tts||synth);const v=$('#voice');v.setAttribute('aria-pressed',voiceOn);
+  v.textContent=voiceOn?'Voice on':"Turn on Tsehay's voice";$('#replay').hidden=!voiceOn}
+function say(t,mood='',quiet=false){const b=$('#bubble');b.className='bubble '+mood;$('#say').textContent=t;
+  const g=$('#bird');g.classList.remove('hop');void g.getBoundingClientRect();g.classList.add('hop');
+  if(!quiet){lastSpoken=toSpeech(t);speak(lastSpoken)}}
+
+function renderLevels(){
+  $('#levels').innerHTML=LEVELS.map(l=>{const n=data.lessons.filter(x=>x.level===l).length;
+    return `<button data-l="${l}" aria-pressed="${l===level}">${l} · ${n}</button>`}).join('')}
+function renderLessons(){
+  const ls=data.lessons.filter(x=>x.level===level);
+  $('#lessons').innerHTML=ls.length?ls.map(x=>{const p=prog[x.id];
+    return `<button class="card" data-id="${esc(x.id)}"><b class="f">${esc(x.title)}</b><span class="small">${esc(x.summary)}</span>
+    <span class="small">${x.vocab.length} words</span>${p?`<span class="badge">Best ${p.best}/${p.of}</span>`:''}</button>`}).join('')
+    :`<div class="empty">No ${level.toLowerCase()} lessons yet. Teachers can add one in the Teacher tab.</div>`}
+
+function openLesson(id){cur=data.lessons.find(x=>x.id===id);if(!cur)return;step='words';ci=0;
+  $('#home').hidden=true;$('#lesson').hidden=false;$('#lTitle').textContent=cur.title;$('#lSum').textContent=cur.summary;
+  say(`Let's learn ${cur.vocab.length} words. Read them first, then try the flashcards, then I'll quiz you!`);renderStep();scrollTo(0,0)}
+
+function renderStep(){
+  document.querySelectorAll('#steps button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===step));
+  const st=$('#stage'),v=cur.vocab;
+  if(step==='words'){st.innerHTML=v.map(w=>`<div class="row"><span class="f">${esc(w.f)}</span>
+    <span><b>${esc(w.e)}</b><br><span class="small">${esc(w.l)}</span></span>${w.tip?`<span class="tip">💡 ${esc(w.tip)}</span>`:''}</div>`).join('')
+    +`<div class="ctl"><button class="pri" data-go="cards">Next: flashcards →</button></div>`}
+  if(step==='cards'){const w=v[ci];st.innerHTML=`<div class="small" style="text-align:center">Card ${ci+1} of ${v.length} · tap to flip</div>
+    <div class="flash"><button class="fc" id="fc" aria-label="Flip card"><span class="side"><span class="f">${esc(w.f)}</span></span>
+    <span class="side back"><span class="big">${esc(w.e)}</span><span class="small">${esc(w.l)}</span></span></button></div>
+    <div class="ctl"><button id="prev" ${ci?'':'disabled'}>← Prev</button><button id="flip">Flip</button>
+    ${ci<v.length-1?'<button class="pri" id="next">Next →</button>':'<button class="pri" data-go="quiz">Start quiz →</button>'}</div>`}
+  if(step==='quiz'){if(!quiz)startQuiz();renderQuiz()}
+}
+
+function startQuiz(){
+  const pool=data.lessons.flatMap(x=>x.vocab);
+  quiz={i:0,score:0,missed:[],got:[],answered:false,qs:shuffle(cur.vocab).slice(0,8).map((w,k)=>{
+    const dir=k%2?'e2f':'f2e';const others=shuffle(cur.vocab.filter(o=>o!==w));
+    let d=others.slice(0,3);if(d.length<3)d=d.concat(shuffle(pool.filter(o=>o.f!==w.f&&!d.includes(o))).slice(0,3-d.length));
+    return{w,dir,opts:shuffle([w,...d])}})};
+  say('Quiz time! Pick the right answer. I will tell you how you did on each one.','think')}
+
+function renderQuiz(){
+  const st=$('#stage'),z=quiz;
+  if(z.i>=z.qs.length){const n=z.qs.length;const p=prog[cur.id];
+    if(!p||z.score>p.best){prog[cur.id]={best:z.score,of:n};saveProg()}
+    st.innerHTML=`<h2>You scored ${z.score} out of ${n}</h2><div class="bar"><i style="width:${z.score/n*100}%"></i></div>
+    ${z.missed.length?`<p><b>Practise these:</b></p>${z.missed.map(w=>`<div class="row"><span class="f">${esc(w.f)}</span><span><b>${esc(w.e)}</b><br><span class="small">${esc(w.l)}</span></span></div>`).join('')}`:'<p>A perfect round!</p>'}
+    <div class="ctl">${sample?'<button class="pri" id="review">Ask Tsehay for a review</button>':''}<button id="again">Try again</button><button id="home2">All lessons</button></div>`;
+    const r=z.score/n;say(r===1?'ጽቡቕ! (tsibuq — great!) Every answer was right. Try the next lesson.':r>=.6?`Good work — ${z.score} of ${n}. Look at the words you missed, then try again.`:`That one was hard — ${z.score} of ${n}. Go back to the flashcards for those words, then try the quiz again.`,r>=.6?'ok':'bad');return}
+  const q=z.qs[z.i];const ask=q.dir==='f2e'?`What does this mean?<span class="f">${esc(q.w.f)}</span>`:`How do you say <b>“${esc(q.w.e)}”</b>?`;
+  st.innerHTML=`<div class="small">Question ${z.i+1} of ${z.qs.length}</div><div class="bar"><i style="width:${z.i/z.qs.length*100}%"></i></div>
+  <div class="q">${ask}</div><div class="opts">${q.opts.map((o,k)=>`<button data-o="${k}"${q.dir==='e2f'?' class="f"':''}>${esc(q.dir==='f2e'?o.e:o.f)}</button>`).join('')}</div>
+  <div class="ctl" id="qnext"></div>`}
+
+function answer(k){const z=quiz;if(z.answered)return;z.answered=true;const q=z.qs[z.i],o=q.opts[k],ok=o===q.w;
+  document.querySelectorAll('.opts button').forEach((b,j)=>{if(q.opts[j]===q.w)b.classList.add('right');else if(j===k)b.classList.add('wrong');b.disabled=true});
+  if(ok){z.score++;z.got.push(q.w);say(pick([`ጽቡቕ (tsibuq)! ${q.w.f} (${q.w.l}) means “${q.w.e}”.`,`Yes! You know ${q.w.f} (${q.w.l}).`,`Correct — ${q.w.l} means “${q.w.e}”.`,'Nice! Keep going.']),'ok')}
+  else{z.missed.push(q.w);say(`Not quite. ${q.w.f} (${q.w.l}) means “${q.w.e}”. You picked “${q.dir==='f2e'?o.e:o.f+' ('+o.l+')'}”.${q.w.tip?' Tip: '+q.w.tip:''}`,'bad')}
+  $('#qnext').innerHTML='<button class="pri" id="qn">Next →</button>';$('#qn').focus()}
+
+async function review(){const z=quiz,btn=$('#review');btn.disabled=true;stopVoice();say('Thinking about how you did…','think',true);
+  const fmt=a=>a.map(w=>`${w.f} (${w.l}) = ${w.e}`).join('; ')||'none';
+  const prompt=`You are Tsehay, a warm but honest sunbird tutor in a Tigrinya learning app. Level: ${cur.level}. Lesson: ${cur.title}. The student scored ${z.score} of ${z.qs.length}.
+Words they got right: ${fmt(z.got)}.
+Words they missed: ${fmt(z.missed)}.
+Write 3 short sentences, under 60 words in total, in simple English: one specific thing they did well, exactly which words to practise, and one memory trick for a missed word. Be honest if they need more practice. Only use the Tigrinya words listed above; never invent new Tigrinya. Whenever you mention a Tigrinya word, write the Fidel followed by its transliteration in brackets, like ሰላም (selam). Plain text only.`;
+  try{const r=await sample(prompt,{modelTier:'quick',onText:({text})=>{$('#say').textContent=text}});say(r.text,'think')}
+  catch(e){say(e&&e.code==='rate_limited'?'I need a short rest — try again in a minute.':'I could not write a review right now. Check the words you missed above.','bad')}
+  btn.disabled=false}
+
+function showTab(t){$('#learn').hidden=t!=='learn';$('#teach').hidden=t!=='teach';
+  $('#tLearn').setAttribute('aria-pressed',t==='learn');$('#tTeach').setAttribute('aria-pressed',t==='teach');
+  if(t==='teach'){renderPub();say(sample?'Paste a lesson and I will help turn it into words, flashcards and a quiz.':'Paste a lesson, or start blank and type the words yourself.')}
+  else goHome()}
+function goHome(){cur=null;quiz=null;$('#lesson').hidden=true;$('#home').hidden=false;renderLevels();renderLessons();
+  say(`ሰላም (selam)! I'm Tsehay. Choose your level and a lesson — I'll cheer you on and tell you honestly what to work on.`)}
+
+function renderDraft(){$('#draft').hidden=false;$('#dSum').value=draft.summary||'';
+  $('#vrows').innerHTML=draft.vocab.map((w,i)=>`<div class="vrow${w.check?' chk':''}" data-i="${i}">
+  <input class="f" aria-label="Fidel" data-k2="f" value="${esc(w.f)}"><input aria-label="Transliteration" data-k2="l" value="${esc(w.l)}">
+  <input aria-label="English" data-k2="e" class="ve" value="${esc(w.e)}"><input aria-label="Tip" data-k2="tip" class="vt" value="${esc(w.tip)}">
+  <button aria-label="Remove word" data-del="${i}">✕</button></div>`).join('')}
+function readDraft(){draft.summary=$('#dSum').value.trim();
+  draft.vocab=[...document.querySelectorAll('#vrows .vrow')].map(r=>{const o={};r.querySelectorAll('input').forEach(i=>o[i.dataset.k2]=i.value.trim());return o})}
+
+async function generate(){const text=$('#tText').value.trim(),st=$('#tStatus');
+  if(text.length<10){st.textContent='Paste a lesson first.';return}
+  const btn=$('#gen');btn.disabled=true;st.textContent='Reading your lesson…';say('Reading your lesson…','think');
+  const prompt=`You turn a teacher's Tigrinya lesson into study material for a language app.
+Rules: use ONLY words and phrases that appear in the lesson text; never invent Tigrinya. Keep the Fidel spelling exactly as the teacher wrote it. If the lesson does not give a transliteration or English meaning, write your best guess and set "check": true. Otherwise "check": false.
+Level: ${$('#tLevel').value}. Title: ${$('#tTitle').value||'untitled'}.
+Return JSON only, no prose: {"summary": one short English sentence, "vocab": [{"f": Fidel text, "l": Latin transliteration, "e": English meaning, "tip": a short usage or memory tip in English (may be ""), "check": boolean}]}. At most 20 items.
+Lesson:
+"""
+${text}
+"""`;
+  try{const r=await sample.json(prompt,{modelTier:'default'});
+    const v=(r&&Array.isArray(r.vocab)?r.vocab:[]).slice(0,20).map(w=>({f:String(w.f||''),l:String(w.l||''),e:String(w.e||''),tip:String(w.tip||''),check:!!w.check}));
+    if(!v.length)throw new Error('empty');draft={summary:String(r.summary||''),vocab:v};renderDraft();
+    st.textContent=`Drafted ${v.length} words. Check them below.`;say('Here is my draft. Please check every word before students see it!','ok')}
+  catch(e){st.textContent=e&&e.code==='rate_limited'?'Too many requests — wait a minute and try again.':'The AI could not draft this lesson. Try again, or start blank.';say('Sorry, that did not work this time.','bad')}
+  btn.disabled=false}
+
+function buildDoc(){const json=JSON.stringify(data).replace(/</g,'\\u003c');
+  return `<!DOCTYPE html>\n<html lang="en"><head data-k>\n${HEAD.replace(/^<head[^>]*>|<\/head>$/g,'')}\n</head><body>\n<script id="data" type="application/json" data-k>${json}<\/script>\n${BODY}\n</body></html>`}
+async function save(msgEl){if(!art){msgEl.textContent='Saved for this visit only. Open the published app to save for everyone.';return true}
+  try{await art.publish(buildDoc());return true}catch(e){msgEl.textContent=e&&(e.code==='not_writer'||e.code==='not_granted')?'Only the owner can publish lessons.':'Could not save — try again.';return false}}
+
+async function publish(){readDraft();const ps=$('#pStatus');const v=draft.vocab.filter(w=>w.f&&w.e);
+  const title=$('#tTitle').value.trim();if(!title){ps.textContent='Add a lesson title above.';return}
+  if(v.length<2){ps.textContent='Add at least 2 words with Fidel and English.';return}
+  data.lessons.push({id:Date.now().toString(36),title,level:$('#tLevel').value,summary:draft.summary||'',vocab:v.map(({f,l,e,tip})=>({f,l,e,tip}))});
+  ps.textContent='Publishing…';if(await save(ps)){if(art)ps.textContent='Published!';draft=null;$('#draft').hidden=true;$('#tText').value='';$('#tTitle').value='';renderPub();say('Published! Students at that level can see it now.','ok')}}
+
+function renderPub(){$('#pubList').innerHTML=data.lessons.map(x=>`<li><span><b class="f">${esc(x.title)}</b> <span class="small">· ${esc(x.level)} · ${x.vocab.length} words</span></span>
+  <button data-rm="${esc(x.id)}">${armed===x.id?'Tap again to delete':'Delete'}</button></li>`).join('')||'<li class="small">None yet.</li>'}
+
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.id==='voice'){voiceOn=!voiceOn;try{localStorage.setItem('tg-voice',voiceOn?'1':'0')}catch(e){}voiceUI();if(voiceOn)speak(lastSpoken);else stopVoice();return}
+  if(t.id==='replay'){speak(lastSpoken);return}
+  if(t.id==='tLearn')showTab('learn');else if(t.id==='tTeach')showTab('teach');
+  else if(t.dataset.l){level=t.dataset.l;renderLevels();renderLessons()}
+  else if(t.dataset.id)openLesson(t.dataset.id);
+  else if(t.id==='back'||t.id==='home2')goHome();
+  else if(t.dataset.s||t.dataset.go){step=t.dataset.s||t.dataset.go;if(step==='quiz')quiz=null;ci=0;renderStep()}
+  else if(t.id==='fc'||t.id==='flip')$('#fc').classList.toggle('on');
+  else if(t.id==='next'){ci++;renderStep()}else if(t.id==='prev'){ci--;renderStep()}
+  else if(t.dataset.o!==undefined&&quiz)answer(+t.dataset.o);
+  else if(t.id==='qn'){quiz.i++;quiz.answered=false;renderQuiz()}
+  else if(t.id==='again'){quiz=null;renderStep()}
+  else if(t.id==='review')review();
+  else if(t.id==='gen')generate();
+  else if(t.id==='blank'){draft={summary:'',vocab:[{f:'',l:'',e:'',tip:''},{f:'',l:'',e:'',tip:''}]};renderDraft();$('#tStatus').textContent=''}
+  else if(t.id==='addRow'){readDraft();draft.vocab.push({f:'',l:'',e:'',tip:''});renderDraft()}
+  else if(t.dataset.del!==undefined){readDraft();draft.vocab.splice(+t.dataset.del,1);renderDraft()}
+  else if(t.id==='discard'){draft=null;$('#draft').hidden=true}
+  else if(t.id==='pub')publish();
+  else if(t.dataset.rm){const id=t.dataset.rm;if(armed!==id){armed=id;renderPub();return}
+    armed=null;data.lessons=data.lessons.filter(x=>x.id!==id);renderPub();save($('#pStatus'))}
+});
+document.addEventListener('keydown',e=>{if(step!=='cards'||!cur||$('#lesson').hidden)return;
+  if(e.key==='ArrowRight'&&ci<cur.vocab.length-1){ci++;renderStep()}else if(e.key==='ArrowLeft'&&ci>0){ci--;renderStep()}});
+
+if(window.claude&&claude.use){claude.use('sample').then(s=>{sample=s;$('#gen').hidden=!s}).catch(()=>{});claude.use('artifact').then(a=>{art=a}).catch(()=>{});
+  claude.use('tts').then(t=>{if(t){tts=t;try{t.onState(({state})=>talking(state==='speaking'))}catch(e){}}voiceUI()}).catch(()=>{})}
+$('#gen').hidden=true;voiceUI();
+goHome();
+}
+</script>
+</body></html>
